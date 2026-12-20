@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="tax_year_2025" model="in.payroll.tax.year">
+            <field name="name">2025-26 (FY, Income-tax Act 1961)</field>
+            <field name="date_from">2025-04-01</field>
+            <field name="date_to">2026-03-31</field>
+            <field name="reference">Finance Act 2025</field>
+        </record>
+        <record id="tax_slab_2025_new_0" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">0</field><field name="rate">0</field></record>
+        <record id="tax_slab_2025_new_1" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">400000</field><field name="rate">5</field></record>
+        <record id="tax_slab_2025_new_2" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">800000</field><field name="rate">10</field></record>
+        <record id="tax_slab_2025_new_3" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">1200000</field><field name="rate">15</field></record>
+        <record id="tax_slab_2025_new_4" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">1600000</field><field name="rate">20</field></record>
+        <record id="tax_slab_2025_new_5" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">2000000</field><field name="rate">25</field></record>
+        <record id="tax_slab_2025_new_6" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="lower_limit">2400000</field><field name="rate">30</field></record>
+        <record id="tax_slab_2025_old_0" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="lower_limit">0</field><field name="rate">0</field></record>
+        <record id="tax_slab_2025_old_1" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="lower_limit">250000</field><field name="rate">5</field></record>
+        <record id="tax_slab_2025_old_2" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="lower_limit">500000</field><field name="rate">20</field></record>
+        <record id="tax_slab_2025_old_3" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="lower_limit">1000000</field><field name="rate">30</field></record>
+        <record id="tax_surcharge_2025_new_0" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="threshold">5000000</field><field name="rate">10</field></record>
+        <record id="tax_surcharge_2025_new_1" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="threshold">10000000</field><field name="rate">15</field></record>
+        <record id="tax_surcharge_2025_new_2" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">new</field><field name="threshold">20000000</field><field name="rate">25</field></record>
+        <record id="tax_surcharge_2025_old_0" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="threshold">5000000</field><field name="rate">10</field></record>
+        <record id="tax_surcharge_2025_old_1" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="threshold">10000000</field><field name="rate">15</field></record>
+        <record id="tax_surcharge_2025_old_2" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="threshold">20000000</field><field name="rate">25</field></record>
+        <record id="tax_surcharge_2025_old_3" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2025"/><field name="regime">old</field><field name="threshold">50000000</field><field name="rate">37</field></record>
+        <record id="tax_year_2026" model="in.payroll.tax.year">
+            <field name="name">2026-27 (tax year, Income-tax Act 2025, s.392)</field>
+            <field name="date_from">2026-04-01</field>
+            <field name="date_to">2027-03-31</field>
+            <field name="reference">Finance Act 2025 slabs, unchanged by Budget 2026</field>
+        </record>
+        <record id="tax_slab_2026_new_0" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">0</field><field name="rate">0</field></record>
+        <record id="tax_slab_2026_new_1" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">400000</field><field name="rate">5</field></record>
+        <record id="tax_slab_2026_new_2" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">800000</field><field name="rate">10</field></record>
+        <record id="tax_slab_2026_new_3" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">1200000</field><field name="rate">15</field></record>
+        <record id="tax_slab_2026_new_4" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">1600000</field><field name="rate">20</field></record>
+        <record id="tax_slab_2026_new_5" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">2000000</field><field name="rate">25</field></record>
+        <record id="tax_slab_2026_new_6" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="lower_limit">2400000</field><field name="rate">30</field></record>
+        <record id="tax_slab_2026_old_0" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="lower_limit">0</field><field name="rate">0</field></record>
+        <record id="tax_slab_2026_old_1" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="lower_limit">250000</field><field name="rate">5</field></record>
+        <record id="tax_slab_2026_old_2" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="lower_limit">500000</field><field name="rate">20</field></record>
+        <record id="tax_slab_2026_old_3" model="in.payroll.tax.slab"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="lower_limit">1000000</field><field name="rate">30</field></record>
+        <record id="tax_surcharge_2026_new_0" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="threshold">5000000</field><field name="rate">10</field></record>
+        <record id="tax_surcharge_2026_new_1" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="threshold">10000000</field><field name="rate">15</field></record>
+        <record id="tax_surcharge_2026_new_2" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">new</field><field name="threshold">20000000</field><field name="rate">25</field></record>
+        <record id="tax_surcharge_2026_old_0" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="threshold">5000000</field><field name="rate">10</field></record>
+        <record id="tax_surcharge_2026_old_1" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="threshold">10000000</field><field name="rate">15</field></record>
+        <record id="tax_surcharge_2026_old_2" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="threshold">20000000</field><field name="rate">25</field></record>
+        <record id="tax_surcharge_2026_old_3" model="in.payroll.tax.surcharge"><field name="tax_year_id" ref="tax_year_2026"/><field name="regime">old</field><field name="threshold">50000000</field><field name="rate">37</field></record>
+    </data>
+</odoo>

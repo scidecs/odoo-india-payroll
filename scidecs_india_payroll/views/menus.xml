@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_in_payroll_root" name="India Payroll" sequence="76"
+              web_icon="scidecs_india_payroll,static/description/icon.png"
+              groups="group_in_payroll_user"/>
+    <menuitem id="menu_in_payroll_run" parent="menu_in_payroll_root" action="action_in_payroll_run" sequence="10"/>
+    <menuitem id="menu_in_payroll_payslip" parent="menu_in_payroll_root" action="action_in_payroll_payslip" sequence="20"/>
+    <menuitem id="menu_in_payroll_employees" name="Employees" parent="menu_in_payroll_root" sequence="30">
+        <menuitem id="menu_in_payroll_salary" action="action_in_payroll_salary" sequence="10"/>
+        <menuitem id="menu_in_payroll_declaration" action="action_in_payroll_tax_declaration" sequence="20"/>
+    </menuitem>
+    <menuitem id="menu_in_payroll_reporting" name="Reporting" parent="menu_in_payroll_root" sequence="40">
+        <menuitem id="menu_in_payroll_register" action="action_in_payroll_salary_register" sequence="10"/>
+    </menuitem>
+    <menuitem id="menu_in_payroll_config" name="Configuration" parent="menu_in_payroll_root" sequence="90"
+              groups="group_in_payroll_manager">
+        <menuitem id="menu_in_payroll_settings" action="action_in_payroll_settings" sequence="5" groups="base.group_system"/>
+        <menuitem id="menu_in_payroll_rates" action="action_in_payroll_statutory_rate" sequence="10"/>
+        <menuitem id="menu_in_payroll_tax_years" action="action_in_payroll_tax_year" sequence="20"/>
+        <menuitem id="menu_in_payroll_pt" action="action_in_payroll_pt_slab" sequence="30"/>
+    </menuitem>
+</odoo>

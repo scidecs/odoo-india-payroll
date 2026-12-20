@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_in_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.in.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_in_payslips" type="object" class="oe_stat_button" icon="fa-inr"
+                        groups="scidecs_india_payroll.group_in_payroll_user">
+                    <field name="in_payslip_count" widget="statinfo" string="Payslips"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="India payroll" name="in_payroll" groups="scidecs_india_payroll.group_in_payroll_user">
+                    <group>
+                        <group string="Statutory numbers">
+                            <field name="in_uan"/>
+                            <field name="in_pan"/>
+                            <field name="in_esic_number"/>
+                            <field name="in_disabled"/>
+                        </group>
+                    </group>
+                    <field name="in_salary_ids" context="{'default_employee_id': id}">
+                        <list>
+                            <field name="date_from"/>
+                            <field name="basic"/>
+                            <field name="hra"/>
+                            <field name="gross"/>
+                            <field name="pf_mode"/>
+                            <field name="pt_state_id"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

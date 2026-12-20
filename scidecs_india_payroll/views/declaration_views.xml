@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_in_payroll_tax_declaration_list" model="ir.ui.view">
+        <field name="name">in.payroll.tax.declaration.list</field>
+        <field name="model">in.payroll.tax.declaration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="tax_year_id"/>
+                <field name="regime"/>
+                <field name="sec_80c" optional="show"/>
+                <field name="rent_monthly" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_in_payroll_tax_declaration_form" model="ir.ui.view">
+        <field name="name">in.payroll.tax.declaration.form</field>
+        <field name="model">in.payroll.tax.declaration</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="tax_year_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group><field name="regime" widget="radio"/></group>
+                    </group>
+                    <group>
+                        <group string="Old regime deductions" invisible="regime != 'old'">
+                            <field name="rent_monthly"/>
+                            <field name="metro"/>
+                            <field name="sec_80c"/>
+                            <field name="sec_80d"/>
+                            <field name="sec_80ccd1b"/>
+                            <field name="other_deductions"/>
+                            <field name="home_loan_interest"/>
+                        </group>
+                        <group string="Salary earlier this tax year">
+                            <field name="previous_income"/>
+                            <field name="previous_tds"/>
+                            <field name="previous_pt"/>
+                            <field name="previous_epf"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_in_payroll_tax_declaration" model="ir.actions.act_window">
+        <field name="name">Tax declarations</field>
+        <field name="res_model">in.payroll.tax.declaration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No declarations yet</p>
+            <p>Employees without a declaration are taxed under the new regime.</p>
+        </field>
+    </record>
+</odoo>

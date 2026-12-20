@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PF and ESI rate sets. Each applies from date_from until the next one.
+         Add a new record for a new notification instead of editing an old one. -->
+    <data noupdate="1">
+        <record id="rate_2019_07_01" model="in.payroll.statutory.rate">
+            <field name="name">PF ceiling 15,000 (before labour codes)</field>
+            <field name="date_from">2019-07-01</field>
+            <field name="reference">EPF wage ceiling since 1 Sep 2014; ESI 0.75% / 3.25% from 1 Jul 2019</field>
+            <field name="apply_wage_rule" eval="False"/>
+            <field name="esi_wage_base">gross</field>
+            <field name="pf_wage_ceiling">15000</field>
+        </record>
+        <record id="rate_2025_11_21" model="in.payroll.statutory.rate">
+            <field name="name">Labour codes in force, PF ceiling 15,000</field>
+            <field name="date_from">2025-11-21</field>
+            <field name="reference">Code on Wages / Code on Social Security, 2020 in force 21 Nov 2025 (50% wage rule)</field>
+            <field name="apply_wage_rule" eval="True"/>
+            <field name="esi_wage_base">code</field>
+            <field name="pf_wage_ceiling">15000</field>
+        </record>
+        <record id="rate_2026_09_17" model="in.payroll.statutory.rate">
+            <field name="name">PF ceiling 25,000</field>
+            <field name="date_from">2026-09-17</field>
+            <field name="reference">Gazette S.O. 5109(E), 17 Sep 2026: wage ceiling Rs 25,000 under s.2(89) Code on Social Security</field>
+            <field name="note">A month containing 17 Sep 2026 uses the rate in force on the last day of the month. Check EPFO instructions for the September 2026 ECR.</field>
+            <field name="apply_wage_rule" eval="True"/>
+            <field name="esi_wage_base">code</field>
+            <field name="pf_wage_ceiling">25000</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+access_in_statutory_rate_user,in.payroll.statutory.rate user,in.payroll.statutory.rate,group_in_payroll_user,r,
+access_in_statutory_rate_manager,in.payroll.statutory.rate manager,in.payroll.statutory.rate,group_in_payroll_manager,crud,
+access_in_tax_year_user,in.payroll.tax.year user,in.payroll.tax.year,group_in_payroll_user,r,
+access_in_tax_year_manager,in.payroll.tax.year manager,in.payroll.tax.year,group_in_payroll_manager,crud,
+access_in_tax_slab_user,in.payroll.tax.slab user,in.payroll.tax.slab,group_in_payroll_user,r,
+access_in_tax_slab_manager,in.payroll.tax.slab manager,in.payroll.tax.slab,group_in_payroll_manager,crud,
+access_in_tax_surcharge_user,in.payroll.tax.surcharge user,in.payroll.tax.surcharge,group_in_payroll_user,r,
+access_in_tax_surcharge_manager,in.payroll.tax.surcharge manager,in.payroll.tax.surcharge,group_in_payroll_manager,crud,
+access_in_pt_slab_user,in.payroll.pt.slab user,in.payroll.pt.slab,group_in_payroll_user,r,
+access_in_pt_slab_manager,in.payroll.pt.slab manager,in.payroll.pt.slab,group_in_payroll_manager,crud,
+access_in_salary_user,in.payroll.salary user,in.payroll.salary,group_in_payroll_user,crud,
+access_in_salary_manager,in.payroll.salary manager,in.payroll.salary,group_in_payroll_manager,crud,
+rule_in_payroll_salary_company,India Payroll salary: own companies,in.payroll.salary,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_in_tax_declaration_user,in.payroll.tax.declaration user,in.payroll.tax.declaration,group_in_payroll_user,crud,
+access_in_tax_declaration_manager,in.payroll.tax.declaration manager,in.payroll.tax.declaration,group_in_payroll_manager,crud,
+rule_in_payroll_tax_declaration_company,India Payroll tax.declaration: own companies,in.payroll.tax.declaration,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_in_run_user,in.payroll.run user,in.payroll.run,group_in_payroll_user,crud,
+access_in_run_manager,in.payroll.run manager,in.payroll.run,group_in_payroll_manager,crud,
+rule_in_payroll_run_company,India Payroll run: own companies,in.payroll.run,,crud,"[('company_id', 'in', company_ids)]"
+access_in_payslip_user,in.payroll.payslip user,in.payroll.payslip,group_in_payroll_user,crud,
+access_in_payslip_manager,in.payroll.payslip manager,in.payroll.payslip,group_in_payroll_manager,crud,
+rule_in_payroll_payslip_company,India Payroll payslip: own companies,in.payroll.payslip,,crud,"[('company_id', 'in', company_ids)]"

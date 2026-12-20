@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_in_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.in.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="India Payroll" string="India Payroll" name="scidecs_india_payroll"
+                     groups="scidecs_india_payroll.group_in_payroll_manager">
+                    <block title="India Payroll" name="in_payroll_setting_container">
+                        <setting id="in_payroll_rates" string="Statutory rates"
+                                 help="PF and ESI rates, tax years and professional-tax slabs, each with an effective date.">
+                            <div class="mt8 d-flex flex-wrap">
+                                <button name="%(scidecs_india_payroll.action_in_payroll_statutory_rate)d" type="action"
+                                        string="PF and ESI rates" icon="oi-arrow-right" class="btn-link" style="margin-right: 16px;"/>
+                                <button name="%(scidecs_india_payroll.action_in_payroll_tax_year)d" type="action"
+                                        string="Tax years" icon="oi-arrow-right" class="btn-link" style="margin-right: 16px;"/>
+                                <button name="%(scidecs_india_payroll.action_in_payroll_pt_slab)d" type="action"
+                                        string="Professional tax" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting id="in_payroll_help" string="Need help? Free consultation"
+                                 help="Set-up, your states' rules, accounting entries or custom work, from Scidecs, the team that builds this app.">
+                            <div class="mt8">
+                                <a href="https://www.scidecs.com/contact?source=odoo-app-payroll" target="_blank"
+                                   rel="noopener" class="btn btn-primary" style="margin-right: 12px;">Book a free consultation</a>
+                                <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20am%20using%20Indian%20Payroll%20for%20Odoo%20and%20need%20help%20with%20"
+                                   target="_blank" rel="noopener" class="btn btn-secondary" style="margin-right: 12px;">WhatsApp +91 80951 95951</a>
+                                <a href="mailto:hello@scidecs.com?subject=Indian%20Payroll%20for%20Odoo%20-%20free%20consultation">hello@scidecs.com</a>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_in_payroll_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'scidecs_india_payroll', 'bin_size': False}</field>
+    </record>
+</odoo>
