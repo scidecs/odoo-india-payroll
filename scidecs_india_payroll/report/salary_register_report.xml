@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_salary_register" model="report.paperformat">
+        <field name="name">India Payroll: A4 landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">25</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_salary_register" model="ir.actions.report">
+        <field name="name">Salary register</field>
+        <field name="model">in.payroll.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_india_payroll.report_salary_register</field>
+        <field name="print_report_name">'Salary register - %s' % object.date_from.strftime('%Y-%m')</field>
+        <field name="paperformat_id" ref="paperformat_salary_register"/>
+        <field name="binding_model_id" ref="model_in_payroll_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_salary_register">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="run">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 10px;">
+                        <h4>Salary register: <span t-out="run.date_from.strftime('%B %Y')"/></h4>
+                        <p class="text-muted">Amounts in INR<t t-if="run.pf_establishment"> &#8226; EPFO establishment <span t-out="run.pf_establishment"/></t> &#8226; <span t-out="dict(run._fields['state'].selection).get(run.state)"/></p>
+                        <t t-set="cols" t-value="[('gross', 'Gross'), ('epf_employee', 'EPF (EE)'), ('esi_employee', 'ESI (EE)'), ('professional_tax', 'PT'), ('tds', 'TDS'), ('total_deductions', 'Deductions'), ('net_pay', 'Net pay'), ('epf_employer', 'EPF (ER)'), ('eps_employer', 'EPS'), ('edli_employer', 'EDLI'), ('pf_admin', 'PF admin'), ('esi_employer', 'ESI (ER)'), ('employer_cost', 'CTC')]"/>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Employee</th><th>UAN</th><th class="text-end text-right">Paid days</th>
+                                    <t t-foreach="cols" t-as="col"><th class="text-end text-right" t-out="col[1]"/></t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="run.payslip_ids.sorted(lambda s: s.employee_id.name or '')" t-as="slip">
+                                    <tr>
+                                        <td t-out="slip_index + 1"/>
+                                        <td t-out="slip.employee_id.name"/>
+                                        <td t-out="slip.employee_id.sudo().in_uan or ''"/>
+                                        <td class="text-end text-right" t-out="'%g' % slip.paid_days"/>
+                                        <t t-foreach="cols" t-as="col"><td class="text-end text-right" t-out="slip.format_inr(slip[col[0]])"/></t>
+                                    </tr>
+                                </t>
+                                <t t-set="totals" t-value="run.totals()"/>
+                                <tr class="fw-bold font-weight-bold">
+                                    <td colspan="4">Total (<span t-out="len(run.payslip_ids)"/> employees)</td>
+                                    <t t-foreach="cols" t-as="col"><td class="text-end text-right" t-out="run.payslip_ids[:1].format_inr(totals[col[0]]) if run.payslip_ids else '0'"/></t>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
