@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_in_payroll_run_list" model="ir.ui.view">
+        <field name="name">in.payroll.run.list</field>
+        <field name="model">in.payroll.run</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="payslip_count"/>
+                <field name="total_gross"/>
+                <field name="total_net"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_in_payroll_run_form" model="ir.ui.view">
+        <field name="name">in.payroll.run.form</field>
+        <field name="model">in.payroll.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_payslips" type="object" string="Add employees"
+                            class="btn-primary" invisible="state != 'draft' or payslip_count"/>
+                    <button name="action_generate_payslips" type="object" string="Add employees"
+                            invisible="state != 'draft' or not payslip_count"/>
+                    <button name="action_compute" type="object" string="Compute"
+                            invisible="state != 'draft' or not payslip_count"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft' or not payslip_count"/>
+                    <button name="action_send_payslips" type="object" string="Email payslips"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button name="action_export_ecr" type="object" string="EPFO ECR file"
+                            invisible="state != 'done'"/>
+                    <button name="action_draft" type="object" string="Reset to draft"
+                            invisible="state != 'done'"
+                            confirm="Payslips go back to draft and can be recomputed. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_payslips" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="pf_establishment"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="total_gross"/>
+                            <field name="total_epf"/>
+                            <field name="total_esi"/>
+                            <field name="total_pt"/>
+                            <field name="total_tds"/>
+                            <field name="total_net"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <field name="payslip_ids" readonly="state != 'draft'" context="{'default_run_id': id}">
+                        <list editable="bottom">
+                            <field name="employee_id"/>
+                            <field name="lop_days"/>
+                            <field name="paid_days"/>
+                            <field name="gross" sum="Total"/>
+                            <field name="epf_employee" sum="Total"/>
+                            <field name="esi_employee" sum="Total"/>
+                            <field name="professional_tax" sum="Total"/>
+                            <field name="tds" sum="Total"/>
+                            <field name="net_pay" sum="Total"/>
+                            <field name="state" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_in_payroll_run" model="ir.actions.act_window">
+        <field name="name">Payroll runs</field>
+        <field name="res_model">in.payroll.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start this month's payroll</p>
+            <p>Create a run, add employees with a salary structure, enter loss-of-pay days, compute and confirm.
+               Then email the payslips and download the EPFO ECR file.</p>
+            <p>Need help setting up payroll? <a href="https://www.scidecs.com/contact?source=odoo-app-payroll" target="_blank" rel="noopener">Free consultation with Scidecs</a>
+               &#8226; <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20am%20using%20Indian%20Payroll%20for%20Odoo%20and%20need%20help%20with%20" target="_blank" rel="noopener">WhatsApp +91 80951 95951</a>
+               &#8226; <a href="mailto:hello@scidecs.com?subject=Indian%20Payroll%20for%20Odoo%20-%20free%20consultation">hello@scidecs.com</a></p>
+        </field>
+    </record>
+</odoo>

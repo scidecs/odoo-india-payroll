@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_in_statutory_rate_user,in.payroll.statutory_rate user,model_in_payroll_statutory_rate,group_in_payroll_user,1,0,0,0
+access_in_statutory_rate_manager,in.payroll.statutory_rate manager,model_in_payroll_statutory_rate,group_in_payroll_manager,1,1,1,1
+access_in_tax_year_user,in.payroll.tax_year user,model_in_payroll_tax_year,group_in_payroll_user,1,0,0,0
+access_in_tax_year_manager,in.payroll.tax_year manager,model_in_payroll_tax_year,group_in_payroll_manager,1,1,1,1
+access_in_tax_slab_user,in.payroll.tax_slab user,model_in_payroll_tax_slab,group_in_payroll_user,1,0,0,0
+access_in_tax_slab_manager,in.payroll.tax_slab manager,model_in_payroll_tax_slab,group_in_payroll_manager,1,1,1,1
+access_in_tax_surcharge_user,in.payroll.tax_surcharge user,model_in_payroll_tax_surcharge,group_in_payroll_user,1,0,0,0
+access_in_tax_surcharge_manager,in.payroll.tax_surcharge manager,model_in_payroll_tax_surcharge,group_in_payroll_manager,1,1,1,1
+access_in_pt_slab_user,in.payroll.pt_slab user,model_in_payroll_pt_slab,group_in_payroll_user,1,0,0,0
+access_in_pt_slab_manager,in.payroll.pt_slab manager,model_in_payroll_pt_slab,group_in_payroll_manager,1,1,1,1
+access_in_salary_user,in.payroll.salary user,model_in_payroll_salary,group_in_payroll_user,1,1,1,1
+access_in_salary_manager,in.payroll.salary manager,model_in_payroll_salary,group_in_payroll_manager,1,1,1,1
+access_in_tax_declaration_user,in.payroll.tax_declaration user,model_in_payroll_tax_declaration,group_in_payroll_user,1,1,1,1
+access_in_tax_declaration_manager,in.payroll.tax_declaration manager,model_in_payroll_tax_declaration,group_in_payroll_manager,1,1,1,1
+access_in_payroll_run_user,in.payroll.run user,model_in_payroll_run,group_in_payroll_user,1,1,1,1
+access_in_payroll_run_manager,in.payroll.run manager,model_in_payroll_run,group_in_payroll_manager,1,1,1,1
+access_in_payslip_user,in.payroll.payslip user,model_in_payroll_payslip,group_in_payroll_user,1,1,1,1
+access_in_payslip_manager,in.payroll.payslip manager,model_in_payroll_payslip,group_in_payroll_manager,1,1,1,1

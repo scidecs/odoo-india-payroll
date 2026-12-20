@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_in_payroll_salary_list" model="ir.ui.view">
+        <field name="name">in.payroll.salary.list</field>
+        <field name="model">in.payroll.salary</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="basic" sum="Total"/>
+                <field name="hra" sum="Total" optional="show"/>
+                <field name="gross" sum="Total"/>
+                <field name="pf_mode" optional="show"/>
+                <field name="pt_state_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_in_payroll_salary_form" model="ir.ui.view">
+        <field name="name">in.payroll.salary.form</field>
+        <field name="model">in.payroll.salary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date_from"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="pf_mode"/>
+                            <field name="esi_mode"/>
+                            <field name="pt_state_id"/>
+                        </group>
+                    </group>
+                    <group string="Monthly earnings">
+                        <group>
+                            <field name="basic"/>
+                            <field name="da"/>
+                            <field name="hra"/>
+                        </group>
+                        <group>
+                            <field name="conveyance"/>
+                            <field name="special_allowance"/>
+                            <field name="other_allowance"/>
+                            <field name="gross" class="fw-bold"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_in_payroll_salary_search" model="ir.ui.view">
+        <field name="name">in.payroll.salary.search</field>
+        <field name="model">in.payroll.salary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="pt_state_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_in_payroll_salary" model="ir.actions.act_window">
+        <field name="name">Salary structures</field>
+        <field name="res_model">in.payroll.salary</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a salary structure</p>
+            <p>Monthly Basic, DA, HRA and allowances per employee, with the PF, ESI and professional-tax settings.</p>
+        </field>
+    </record>
+</odoo>

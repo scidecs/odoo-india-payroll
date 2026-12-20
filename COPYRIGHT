@@ -1,0 +1,7 @@
+Copyright 2026 Scidecs
+
+The Indian payroll module in this repository is distributed under the GNU Lesser General Public
+License version 3. See LICENSE and the `license` field in `scidecs_india_payroll/__manifest__.py`.
+
+Odoo is a trademark of Odoo S.A. The module is independently developed by Scidecs and is not
+affiliated with EPFO, ESIC or the Income Tax Department.

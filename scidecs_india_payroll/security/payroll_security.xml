@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="group_in_payroll_user" model="res.groups">
+            <field name="name">India Payroll / Officer</field>
+            <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+        </record>
+        <record id="group_in_payroll_manager" model="res.groups">
+            <field name="name">India Payroll / Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('group_in_payroll_user'))]"/>
+        </record>
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_in_payroll_manager'))]"/>
+        </record>
+    </data>
+</odoo>

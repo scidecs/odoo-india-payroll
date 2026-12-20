@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Monthly professional-tax bands. Verify against the state schedule before use;
+         add rows for other states, or a new effective date when a state revises its schedule. -->
+    <data noupdate="1">
+        <record id="pt_mh_m1" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_mh"/>
+            <field name="date_from">2023-04-01</field><field name="gender">male</field>
+            <field name="wage_above">7500</field><field name="wage_upto">10000</field>
+            <field name="amount">175</field><field name="february_amount">0</field>
+            <field name="reference">Maharashtra State Tax on Professions Act, Schedule I entry 1</field>
+        </record>
+        <record id="pt_mh_m2" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_mh"/>
+            <field name="date_from">2023-04-01</field><field name="gender">male</field>
+            <field name="wage_above">10000</field><field name="wage_upto">0</field>
+            <field name="amount">200</field><field name="february_amount">300</field>
+            <field name="reference">Maharashtra, Schedule I entry 1</field>
+        </record>
+        <record id="pt_mh_f1" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_mh"/>
+            <field name="date_from">2023-04-01</field><field name="gender">female</field>
+            <field name="wage_above">25000</field><field name="wage_upto">0</field>
+            <field name="amount">200</field><field name="february_amount">300</field>
+            <field name="reference">Maharashtra, women exempt up to 25,000</field>
+        </record>
+        <record id="pt_ka_1" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_ka"/>
+            <field name="date_from">2025-04-01</field><field name="gender">any</field>
+            <field name="wage_above">24999.99</field><field name="wage_upto">0</field>
+            <field name="amount">200</field><field name="february_amount">300</field>
+            <field name="reference">Karnataka Tax on Professions (Amendment) Act 2025, in force 1 Apr 2025</field>
+        </record>
+        <record id="pt_ts_1" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_ts"/>
+            <field name="date_from">2013-04-01</field><field name="gender">any</field>
+            <field name="wage_above">15000</field><field name="wage_upto">20000</field>
+            <field name="amount">150</field><field name="february_amount">0</field>
+            <field name="reference">Telangana Tax on Professions Act, First Schedule</field>
+        </record>
+        <record id="pt_ts_2" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_ts"/>
+            <field name="date_from">2013-04-01</field><field name="gender">any</field>
+            <field name="wage_above">20000</field><field name="wage_upto">0</field>
+            <field name="amount">200</field><field name="february_amount">0</field>
+            <field name="reference">Telangana Tax on Professions Act, First Schedule</field>
+        </record>
+        <record id="pt_gj_1" model="in.payroll.pt.slab">
+            <field name="state_id" ref="base.state_in_gj"/>
+            <field name="date_from">2023-04-01</field><field name="gender">any</field>
+            <field name="wage_above">11999.99</field><field name="wage_upto">0</field>
+            <field name="amount">200</field><field name="february_amount">0</field>
+            <field name="reference">Gujarat State Tax on Professions Act, exempt below 12,000</field>
+        </record>
+    </data>
+</odoo>

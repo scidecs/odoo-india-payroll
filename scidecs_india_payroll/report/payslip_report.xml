@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">in.payroll.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_india_payroll.report_payslip</field>
+        <field name="print_report_name">'Payslip - %s - %s' % (object.employee_id.name, object.date_from.strftime('%Y-%m'))</field>
+        <field name="binding_model_id" ref="model_in_payroll_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payslip_document">
+        <t t-call="web.external_layout">
+            <t t-set="slip" t-value="doc"/>
+            <t t-set="emp" t-value="doc.employee_id.sudo()"/>
+            <div class="page" style="font-size: 12px;">
+                <h4 class="mb-1">Payslip for <span t-out="slip.date_from.strftime('%B %Y')"/></h4>
+                <p class="text-muted mb-3">Amounts in INR</p>
+                <table class="table table-sm table-borderless mb-3">
+                    <tr>
+                        <td><strong>Employee</strong></td><td t-out="emp.name"/>
+                        <td><strong>Days in month</strong></td><td t-out="slip.days_in_month"/>
+                    </tr>
+                    <tr>
+                        <td><strong>Job title</strong></td><td t-out="emp.job_title or ''"/>
+                        <td><strong>Loss-of-pay days</strong></td><td t-out="'%g' % slip.lop_days"/>
+                    </tr>
+                    <tr>
+                        <td><strong>UAN</strong></td><td t-out="emp.in_uan or '-'"/>
+                        <td><strong>Paid days</strong></td><td t-out="'%g' % slip.paid_days"/>
+                    </tr>
+                    <tr>
+                        <td><strong>PAN</strong></td><td t-out="emp.in_pan or '-'"/>
+                        <td><strong>ESIC IP number</strong></td><td t-out="emp.in_esic_number or '-'"/>
+                    </tr>
+                </table>
+                <div class="row">
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <thead><tr><th>Earnings</th><th class="text-end text-right">Amount</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="[('Basic', slip.basic), ('Dearness allowance', slip.da), ('House rent allowance', slip.hra), ('Conveyance allowance', slip.conveyance), ('Special allowance', slip.special_allowance), ('Other allowances', slip.other_allowance)]" t-as="line">
+                                    <tr t-if="line[1]"><td t-out="line[0]"/><td class="text-end text-right" t-out="slip.format_inr(line[1])"/></tr>
+                                </t>
+                                <tr class="fw-bold font-weight-bold"><td>Gross earnings</td><td class="text-end text-right" t-out="slip.format_inr(slip.gross)"/></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <thead><tr><th>Deductions</th><th class="text-end text-right">Amount</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="[('Provident fund (EPF)', slip.epf_employee), ('ESI', slip.esi_employee), ('Professional tax', slip.professional_tax), ('Income tax (TDS)', slip.tds)]" t-as="line">
+                                    <tr t-if="line[1]"><td t-out="line[0]"/><td class="text-end text-right" t-out="slip.format_inr(line[1])"/></tr>
+                                </t>
+                                <tr class="fw-bold font-weight-bold"><td>Total deductions</td><td class="text-end text-right" t-out="slip.format_inr(slip.total_deductions)"/></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <h5 class="mt-2">Net pay: INR <span t-out="slip.format_inr(slip.net_pay)"/></h5>
+                <table class="table table-sm mt-3" style="font-size: 11px;">
+                    <thead><tr><th colspan="2">Employer contributions (not deducted from pay)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Employer EPF / EPS</td><td class="text-end text-right"><span t-out="slip.format_inr(slip.epf_employer)"/> / <span t-out="slip.format_inr(slip.eps_employer)"/></td></tr>
+                        <tr><td>EDLI and PF admin charges</td><td class="text-end text-right" t-out="slip.format_inr(slip.edli_employer + slip.pf_admin)"/></tr>
+                        <tr><td>Employer ESI</td><td class="text-end text-right" t-out="slip.format_inr(slip.esi_employer)"/></tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 10px;" class="text-muted">
+                    TDS: <span t-out="dict(slip._fields['tax_regime'].selection).get(slip.tax_regime, '')"/>,
+                    projected taxable income INR <span t-out="slip.format_inr(slip.taxable_income)"/>,
+                    projected yearly tax INR <span t-out="slip.format_inr(slip.annual_tax)"/>.
+                    This is a computer-generated payslip.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="scidecs_india_payroll.report_payslip_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

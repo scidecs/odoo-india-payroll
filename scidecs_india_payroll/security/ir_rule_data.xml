@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_in_payroll_run_company" model="ir.rule">
+            <field name="name">India Payroll run: own companies</field>
+            <field name="model_id" ref="model_in_payroll_run"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_in_payroll_payslip_company" model="ir.rule">
+            <field name="name">India Payroll payslip: own companies</field>
+            <field name="model_id" ref="model_in_payroll_payslip"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_in_payroll_salary_company" model="ir.rule">
+            <field name="name">India Payroll salary: own companies</field>
+            <field name="model_id" ref="model_in_payroll_salary"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_in_payroll_declaration_company" model="ir.rule">
+            <field name="name">India Payroll declaration: own companies</field>
+            <field name="model_id" ref="model_in_payroll_tax_declaration"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>
