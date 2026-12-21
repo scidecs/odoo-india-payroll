@@ -21,3 +21,4 @@ rule_in_payroll_run_company,India Payroll run: own companies,in.payroll.run,,cru
 access_in_payslip_user,in.payroll.payslip user,in.payroll.payslip,group_in_payroll_user,crud,
 access_in_payslip_manager,in.payroll.payslip manager,in.payroll.payslip,group_in_payroll_manager,crud,
 rule_in_payroll_payslip_company,India Payroll payslip: own companies,in.payroll.payslip,,crud,"[('company_id', 'in', company_ids)]"
+access_in_payroll_usage_settings,in.payroll.usage.settings,in.payroll.usage.settings,base.group_system,crud,

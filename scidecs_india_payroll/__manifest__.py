@@ -9,7 +9,7 @@ Indian payroll for Odoo Community: salary structures, PF (EPF/EPS/EDLI) with the
 file, ESI, state professional tax, TDS on salary under the new and old regimes, loss of pay,
 payslip PDF and email, and the salary register. Rates live in effective-dated data records.
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Human Resources/Payroll",
     "author": "Scidecs",
     "maintainer": "Scidecs",
@@ -34,6 +34,7 @@ payslip PDF and email, and the salary register. Rates live in effective-dated da
         "views/hr_employee_views.xml",
         "views/res_config_settings_views.xml",
         "views/menus.xml",
+        "data/scidecs_usage_data.xml",
     ],
     "images": ["static/description/cover.png"],
     "application": True,
