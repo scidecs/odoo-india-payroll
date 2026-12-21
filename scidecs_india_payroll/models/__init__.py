@@ -8,3 +8,4 @@ from . import declaration
 from . import hr_employee
 from . import payroll_run
 from . import payslip
+from . import scidecs_usage
