@@ -76,6 +76,21 @@ The code is the same on every version. Only the manifest differs:
 `models/compat.py` handles the other differences: `models.Constraint` vs `_sql_constraints`, and
 employee `gender` (18) vs `sex` (19+).
 
+## Usage reporting and update alerts
+
+From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
+alert contact, so it can show update and critical-fix alerts in *India Payroll > Configuration > Updates & Alerts*.
+
+Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
+company names and the main company's country, Odoo and app versions and edition, the number of
+companies and internal users, the number of employees, salary structures, payroll runs, payslips and tax declarations, and the alert contact name, email and phone
+only if someone entered them.
+
+Never sent: employee names, salaries, PAN, UAN, bank details or any payslip amount.
+
+Choose *Off* on that screen to stop it; nothing is then sent and no alerts are shown. A failed
+request never affects the app. The code is in `scidecs_india_payroll/models/scidecs_usage.py`.
+
 ## Support
 
 Scidecs (OPC) Pvt Ltd · [www.scidecs.com/contact](https://www.scidecs.com/contact?source=odoo-apps-payroll)

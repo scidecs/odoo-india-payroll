@@ -17,3 +17,4 @@ access_in_payroll_run_user,in.payroll.run user,model_in_payroll_run,group_in_pay
 access_in_payroll_run_manager,in.payroll.run manager,model_in_payroll_run,group_in_payroll_manager,1,1,1,1
 access_in_payslip_user,in.payroll.payslip user,model_in_payroll_payslip,group_in_payroll_user,1,1,1,1
 access_in_payslip_manager,in.payroll.payslip manager,model_in_payroll_payslip,group_in_payroll_manager,1,1,1,1
+access_in_payroll_usage_settings,in.payroll.usage.settings,model_in_payroll_usage_settings,base.group_system,1,1,1,1
