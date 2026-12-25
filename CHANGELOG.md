@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2 (December 2026)
+
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and set-up help. It is asked once and can be skipped
+- Clearer labels on the payroll run, payslip and PF and ESI rate screens: short column headings that are no longer cut off, "From" and "To" for the run's dates, and the payroll run shown on each payslip line instead of a date
+- New store page and banner
+
 ## 1.1.1 (24 December 2026)
 
 - **Update to-do:** when a newer version or a critical fix is out, each administrator gets one to-do per
