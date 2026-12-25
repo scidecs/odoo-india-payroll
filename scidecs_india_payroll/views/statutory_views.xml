@@ -7,9 +7,9 @@
             <list>
                 <field name="date_from"/>
                 <field name="name"/>
-                <field name="pf_wage_ceiling"/>
-                <field name="esi_wage_ceiling"/>
-                <field name="apply_wage_rule"/>
+                <field name="pf_wage_ceiling" string="PF ceiling"/>
+                <field name="esi_wage_ceiling" string="ESI ceiling"/>
+                <field name="apply_wage_rule" string="50% rule"/>
                 <field name="reference" optional="show"/>
             </list>
         </field>
