@@ -5,7 +5,7 @@ A free Odoo app (LGPL-3) by [Scidecs](https://www.scidecs.com). It runs Indian m
 own small payslip engine. It depends only on `hr` and `mail`, and it doesn't use or clash with
 Enterprise `hr_payroll`.
 
-Module folder: [`scidecs_india_payroll/`](scidecs_india_payroll). The demand research behind it is.
+Module folder: [`scidecs_india_payroll/`](scidecs_india_payroll).
 
 ## What it does
 
@@ -64,7 +64,7 @@ odoo-bin -c <conf> -d pay19_t -i scidecs_india_payroll --test-enable \
   --test-tags /scidecs_india_payroll --stop-after-init --no-http
 ```
 
-Result on 20 Dec 2026: **33 tests, 0 failures** on Odoo 18.0, 19.0 and 20.0 Community.
+Result on 20 Dec 2026: **33 tests, 0 failures** on Odoo 18.0, 19.0 and 20.0 Community. From 1.1.2 the suite has 43 tests, including the update and contact-prompt tests: 0 failures on Odoo 19.0 locally on 25 Dec 2026.
 
 ## Branches and Odoo versions
 
@@ -81,6 +81,8 @@ employee `gender` (18) vs `sex` (19+).
 From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
 alert contact, so it can show update and critical-fix alerts in *India Payroll > Configuration > Updates & Alerts*.
 From 1.1.1 each administrator also gets one to-do per new version, removed after the upgrade.
+
+After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and set-up help. *Skip* sends no contact details and you are not asked again. The daily usage report is separate: see it, or turn it off, in Updates & Alerts.
 
 Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
 company names and the main company's country, Odoo and app versions and edition, the number of
